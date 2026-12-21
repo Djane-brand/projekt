@@ -20,7 +20,7 @@ function Header() {
       {/* LEVÁ ČÁST: logo + odkazy */}
       <div className="header_left">
         <Link to="/" className="header_logo">
-          <img src="/images/brand-logos/logo.png" alt="Djané" />
+          <img src="../../public/brand-logos/logoweb.png" alt="Djané" />
         </Link>
 
         <nav className="header_nav">
@@ -42,12 +42,12 @@ function Header() {
             onChange={(event) => setSearchText(event.target.value)}
           />
           <button type="submit" aria-label="Hledat">
-            <img src="/images/icons/search.png" alt="" />
+            <img src="../../public/icons/lupa.png" alt="" />
           </button>
         </form>
 
         <Link to="/cart" className="header_cart" aria-label="Košík">
-          <img src="/images/icons/cart.png" alt="" />
+          <img src="../../public/icons/ikona kosik.png" alt="" />
           <span className="header_cart-count">{cartCount}</span>
         </Link>
       </div>
