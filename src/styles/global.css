@@ -9,6 +9,8 @@ body {
     font-size: 16px;
 }
 
+/* ----- styly komponentu Header ----- */
+
 .header {
     height: 12.5vh;
     display: flex;
@@ -116,4 +118,215 @@ body {
 
 .header_cart-count {
     display: none;
+}
+
+/* ----- konec stylů komponentu Header ----- */
+
+/* ----- styly hero části na stránce Home ----- */
+.hero {
+    height: 87.5vh;
+    display: flex;
+}
+
+.hero_main {
+    position: relative;
+    flex: 64;
+    overflow: hidden;
+}
+
+.hero_side {
+    position: relative;
+    flex: 36;
+    overflow: hidden;
+}
+
+.hero_main img,
+.hero_side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero_countdown {
+    position: absolute;
+    top: 5rem;
+    left: 1.5rem;
+    color: var(--white);
+    font-family: var(--host-grotesk);
+    font-size: 1.125em;
+}
+
+.hero_countdown a {
+    color: var(--white);
+    text-decoration: none;
+}
+/* ----- konec stylů hero části na stránce Home ----- */
+
+/* ----- styly části o nás na stránce Home ----- */
+.about {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    padding: 1rem 6vw;
+    color: var(--white);
+    background-color: var(--earth-green);
+    background-image: url("../../public/images/background/bg2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.about_text {
+    flex: 1;
+    max-width: 40vw;
+    padding: 2rem 0;
+}
+
+.about_text h2 {
+    line-height: 1;
+    margin-bottom: 2rem;
+    font-size: 4em;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-bold);
+}
+
+.about_text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    font-family: var(--host-grotesk);
+    font-size: 1.125em;
+}
+
+.about_more {
+    display: block;
+    text-align: right;
+    color: var(--white);
+    font-style: italic;
+    text-decoration: underline;
+}
+
+.about_visual {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.about_visual img {
+    width: 100%;
+    max-width: 40rem;
+    display: block;
+}
+
+.about_visual a {
+    color: var(--white);
+    font-style: italic;
+    text-decoration: underline;
+}
+/* ----- konec stylů části o nás na stránce Home ----- */
+
+/* ----- styly části produkty na stránce Home ----- */
+.products {
+    padding: 3rem 6vw;
+    background-color: var(--forest-green);
+    background-image: url("../../public/images/background/bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.products h2 {
+    margin-bottom: 3rem;
+}
+
+.products_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8rem 6rem;
+}
+
+.product-card {
+    display: block;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.product-card_image {
+    aspect-ratio: 3 / 4;
+    background-color: #d9d9d9;   /* šedá, dokud nejsou fotky */
+}
+
+.product-card_image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-card_info {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0.75rem;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+/* ----- konec stylů části produkty na stránce Home ----- */
+
+/* ----- styly části galerie na stránce Home ----- */
+.gallery {
+    padding: 3rem 6vw;
+    background-color: #333333;
+    background-image: url("../../public/images/background/bg3.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.gallery h2 {
+    margin-bottom: 2rem;
+}
+
+.gallery_collage {
+    position: relative;      /* fotky se umístí přes tvar */
+    width: 75%;
+    margin: 0 auto;
+}
+
+.gallery_shape {
+    width: 100%;
+    display: block;
+}
+
+/* mřížka 3 × 3 přes bílý tvar */
+.gallery_photos {
+    position: absolute;
+    top: 7%;
+    left: 9%;
+    width: 68%;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}
+
+.gallery_photos img {
+    width: 33.333%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    background-color: #999;
+}
+
+/* prostřední řádek je posunutý doprava, jako ve Figmě */
+.gallery_photos img:nth-child(n + 4):nth-child(-n + 6) {
+    position: relative;
+    left: 26%;
+}
+/* ----- konec stylů části galerie na stránce Home ----- */
+
+/* ----- global tagy ----- */
+.span_englebert {
+    font-family: var(--englebert);
+    font-weight: var(--fw-regular);
 }
