@@ -18,23 +18,23 @@ function Header() {
   return (
     <header className="header">
       {/* LEVÁ ČÁST: logo + odkazy */}
-      <div className="header__left">
-        <Link to="/" className="header__logo">
+      <div className="header_left">
+        <Link to="/" className="header_logo">
           <img src="/images/brand-logos/logo.png" alt="Djané" />
         </Link>
 
-        <nav className="header__nav">
-          <NavLink to="/shop">PRODUKTY</NavLink>
-          <NavLink to="/">ÚVOD</NavLink>
-          <NavLink to="/#o-nas">O NÁS</NavLink>
-          <NavLink to="/#kontakt">KONTAKT</NavLink>
-          <NavLink to="/#galerie">GALERIE</NavLink>
+        <nav className="header_nav">
+          <NavLink to="/shop">Produkty</NavLink>
+          <NavLink to="/">Úvod</NavLink>
+          <NavLink to="/#o-nas">O nás</NavLink>
+          <NavLink to="/#kontakt">Kontakt</NavLink>
+          <NavLink to="/#galerie">Galerie</NavLink>
         </nav>
       </div>
 
       {/* PRAVÁ ČÁST: hledání + košík */}
-      <div className="header__right">
-        <form className="header__search" onSubmit={handleSearch}>
+      <div className="header_right">
+        <form className="header_search" onSubmit={handleSearch}>
           <input
             type="text"
             placeholder="HLEDAT"
@@ -46,9 +46,9 @@ function Header() {
           </button>
         </form>
 
-        <Link to="/cart" className="header__cart" aria-label="Košík">
+        <Link to="/cart" className="header_cart" aria-label="Košík">
           <img src="/images/icons/cart.png" alt="" />
-          <span className="header__cart-count">{cartCount}</span>
+          <span className="header_cart-count">{cartCount}</span>
         </Link>
       </div>
     </header>
