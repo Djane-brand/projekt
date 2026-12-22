@@ -25,10 +25,11 @@ function Header() {
 
         <nav className="header_nav">
           <NavLink to="/shop">Produkty</NavLink>
-          <NavLink to="/">Úvod</NavLink>
-          <NavLink to="/#o-nas">O nás</NavLink>
-          <NavLink to="/#kontakt">Kontakt</NavLink>
-          <NavLink to="/#galerie">Galerie</NavLink>
+          <Link to="/">Úvod</Link>
+          <Link to="/#o-nas">O nás</Link>
+          <Link to="/#galerie">Galerie</Link>
+          <Link to="/kontakt">Kontakt</Link>
+          <Link to="/dotaznik">Dotazník</Link>
         </nav>
       </div>
 
