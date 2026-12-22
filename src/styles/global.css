@@ -181,7 +181,7 @@ body {
 .about_text {
     flex: 1;
     max-width: 40vw;
-    padding: 2rem 0;
+    padding: 3rem 0;
 }
 
 .about_text h2 {
@@ -245,6 +245,7 @@ body {
 /* ----- styly části produkty na stránce Home ----- */
 .products {
     padding: 3.5rem 6vw;
+    padding-bottom: 4.5rem;
     background-color: var(--forest-green);
     background-image: url("../../public/images/background/bg.png");
     background-size: cover;
@@ -312,12 +313,17 @@ body {
 }
 
 .gallery h2 {
+    margin-top: 1rem;
     margin-bottom: 2rem;
+    color: var(--white);
+    font-size: 5.5em;
+    position: relative;
+    top: 1.5rem;
 }
 
 .gallery_collage {
     position: relative;      /* fotky se umístí přes tvar */
-    width: 75%;
+    width: 80%;
     margin: 0 auto;
 }
 
@@ -356,4 +362,14 @@ body {
 .span_englebert {
     font-family: var(--englebert);
     font-weight: var(--fw-regular);
+}
+
+.span_relLeft_1 {
+    position: relative;
+    left: 0.8rem;
+}
+
+.span_relLeft_2 {
+    position: relative;
+    left: 1.1rem;
 }

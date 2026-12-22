@@ -48,12 +48,12 @@ function Home() {
               <span className="span_englebert">h</span>
               le<br />
               
-              <span className="span_englebert">j</span>
-              e<br />
+              <span className="span_relLeft_2"><span className="span_englebert">j</span>
+              e</span><br />
               
-              Djan
+              <span className="span_relLeft_1">Djan
               <span className="span_englebert">é</span>
-              .</h2>
+              .</span></h2>
             <p>
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse laoreet vitae augue sed lobortis. Nam metus sapien, placerat vel congue non, lobortis ac augue. In vel interdum tellus. Nulla enim nunc, pharetra at odio vel, finibus ultricies sapien. Sed pellentesque nisi nulla, non ultrices odio sollicitudin quis. Maecenas et nulla non sapien varius scelerisque. 
             </p>
@@ -91,7 +91,9 @@ function Home() {
 
         {/* GALERIE */}
         <section className="gallery" id="galerie">
-          <h2>Galerie.</h2>
+          <h2><span className="span_englebert">G</span>
+            alerie.
+            </h2>
           <div className="gallery_collage">
             <img
               className="gallery_shape"
