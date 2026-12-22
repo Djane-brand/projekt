@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
 
 // DOČASNĚ: ukázkové produkty. Později je nahradíme souborem data/products.js
