@@ -93,7 +93,7 @@ body {
     text-decoration: none;
     font-family: var(--host-grotesk);
     color: var(--white);
-    font-weight: var(--regular);
+    font-weight: var(--fw-regular);
 }
 
 .header_logo {
@@ -169,7 +169,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 4rem;
-    padding: 1rem 6vw;
+    padding: 1.5rem 6vw;
     color: var(--white);
     background-color: var(--earth-green);
     background-image: url("../../public/images/background/bg2.png");
@@ -186,17 +186,19 @@ body {
 
 .about_text h2 {
     line-height: 1;
-    margin-bottom: 2rem;
-    font-size: 4em;
+    margin-bottom: 3.5rem;
+    font-size: 5.5em;
     font-family: var(--host-grotesk);
     font-weight: var(--fw-bold);
 }
 
 .about_text p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.7rem;
     line-height: 1.5;
     font-family: var(--host-grotesk);
-    font-size: 1.125em;
+    font-size: 1.4em;
+    color: var(--e3-grey);
+    letter-spacing: 0.031rem;
 }
 
 .about_more {
@@ -204,7 +206,14 @@ body {
     text-align: right;
     color: var(--white);
     font-style: italic;
-    text-decoration: underline;
+    text-decoration: underline 2px;
+    font-size: 1.6em;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-medium);
+    position: relative;
+    left: 2rem;  
+    top: -1rem;
+    letter-spacing: 0.03rem;
 }
 
 .about_visual {
@@ -212,12 +221,10 @@ body {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 1rem;
 }
 
 .about_visual img {
     width: 100%;
-    max-width: 40rem;
     display: block;
 }
 
@@ -225,12 +232,19 @@ body {
     color: var(--white);
     font-style: italic;
     text-decoration: underline;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-medium);
+    font-size: 1.6em;
+    letter-spacing: 0.03rem;
+    text-decoration: underline 2px;
+    position: relative;
+    top: -2rem;  
 }
 /* ----- konec stylů části o nás na stránce Home ----- */
 
 /* ----- styly části produkty na stránce Home ----- */
 .products {
-    padding: 3rem 6vw;
+    padding: 3.5rem 6vw;
     background-color: var(--forest-green);
     background-image: url("../../public/images/background/bg.png");
     background-size: cover;
@@ -240,23 +254,30 @@ body {
 
 .products h2 {
     margin-bottom: 3rem;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-bold);
+    font-size: 5.5em;
+    color: var(--white);
 }
 
 .products_grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8rem 6rem;
+    gap: 8rem 8rem;
 }
 
 .product-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 3 / 4;
     text-decoration: none;
     color: var(--white);
 }
 
 .product-card_image {
-    aspect-ratio: 3 / 4;
-    background-color: #d9d9d9;   /* šedá, dokud nejsou fotky */
+    flex: 9;
+    min-height: 0;
+    background-color: var(--grey);   /* šedá, dokud nejsou fotky */
 }
 
 .product-card_image img {
@@ -267,10 +288,16 @@ body {
 }
 
 .product-card_info {
+    flex: 1;
     display: flex;
     justify-content: space-between;
-    padding: 0.5rem 0.75rem;
-    background-color: rgba(255, 255, 255, 0.4);
+    padding: 0rem 1.25rem;
+    background-color: var(--dark-grey);
+    height: 100%;
+    align-items: center;
+    font-family: var(--host-grotesk);
+    font-size: 1.375em;
+    font-weight: var(--fw-regular);
 }
 /* ----- konec stylů části produkty na stránce Home ----- */
 

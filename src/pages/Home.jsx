@@ -71,7 +71,11 @@ function Home() {
 
         {/* PRODUKTY */}
         <section className="products" id="produkty">
-          <h2>Produkty.</h2>
+          <h2>Pro
+            <span className="span_englebert">d</span>
+            ukt
+            <span className="span_englebert">y</span>
+            .</h2>
           <div className="products_grid">
             {featuredProducts.map((product) => (
               <ProductCard
