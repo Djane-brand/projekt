@@ -3,6 +3,10 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+html {
+    scroll-behavior: smooth;
+}
   
 body {
     font-family: sans-serif;
@@ -516,6 +520,156 @@ body {
     font-family: var(--host-grotesk);
 }
 /* ----- konec kódu stránky produktu ----- */
+
+
+/* ----- kód stránky dotazníku ----- */
+.dotaznik {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0.75rem 1.25vw 7vw 0;
+    background-color: var(--white);
+    color: #000;
+}
+
+.dotaznik_form {
+    width: 40%;
+    padding: 3.5rem 0 0 8.4vw;
+}
+
+.dotaznik_form h1 {
+    margin-bottom: 2rem;
+    font-family: var(--host-grotesk);
+    font-size: 2.5rem;
+}
+
+.dotaznik_form ol {
+    padding-left: 1.5rem;
+}
+
+.dotaznik_form li {
+    margin-bottom: 1.25rem;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-medium);
+}
+
+.dotaznik_form li > label:first-child,
+.dotaznik_form li > span {
+    display: block;
+}
+
+.dotaznik_input {
+    display: block;
+    width: 18.75rem;
+    max-width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.25rem 0;
+    font: inherit;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #000;
+    outline: none;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-regular);
+}
+
+.dotaznik_input:focus {
+    box-shadow: 0 1px 0 #000;
+}
+
+/* čtvercové přepínače */
+.dotaznik_radio {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+    cursor: pointer;
+}
+
+.dotaznik_radio input {
+    appearance: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: #999;
+    cursor: pointer;
+}
+
+.dotaznik_radio input:checked {
+    background-color: #000;
+}
+
+/* hvězdičky */
+.dotaznik_stars {
+    display: flex;
+    margin-top: 0.25rem;
+}
+
+.dotaznik_stars button {
+    padding: 0 0.1rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #999;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.dotaznik_stars button.active {
+    color: #000;
+}
+
+/* zvýraznění při ovládání klávesnicí */
+.dotaznik_radio input:focus-visible,
+.dotaznik_stars button:focus-visible {
+    outline: 2px solid var(--dark-green);
+    outline-offset: 2px;
+}
+
+.dotaznik_error {
+    margin-bottom: 0.5rem;
+    color: #b00020;
+}
+
+.dotaznik_submit {
+    width: 22rem;
+    max-width: 100%;
+    margin-top: 1rem;
+    padding: 0.5rem;
+    font: inherit;
+    color: var(--white);
+    background-color: var(--dark-green);
+    border: none;
+    cursor: pointer;
+    font-family: var(--host-grotesk);
+}
+
+.dotaznik_trap {
+    position: absolute;
+    left: -9999px;
+}
+
+.dotaznik_visual {
+    position: relative;
+    width: 58.5%;
+    aspect-ratio: 557 / 743;
+}
+
+.dotaznik_shape {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.dotaznik_photo {
+    position: absolute;
+    left: 16.7%;
+    top: 11.6%;
+    width: 74%;
+    height: 77%;
+    object-fit: cover;
+}
+/* ----- konec kódu stránky dotazníku ----- */
+
 
 /* ----- kód stránky kontaktu ----- */
 .contact {
