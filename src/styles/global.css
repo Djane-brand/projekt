@@ -18,7 +18,7 @@ body {
     justify-content: space-between;
     padding: 0 3.125rem;
     background-color: var(--dark-green);
-    background-image: url("");
+    background-image: url("../../public/images/background/bg3.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -53,7 +53,7 @@ body {
 .header_search input {
     width: 15rem;
     padding: 0.25rem 0;
-    font-size: 1em;
+    font-size: 1.125em;
     border: none;
     border-bottom: 1px solid var(--white);
     background: transparent;
@@ -138,6 +138,21 @@ body {
     overflow: hidden;
 }
 
+.hero_title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    text-align: center;
+    font-family: var(--host-grotesk);
+    font-size: clamp(3rem, 8vw, 12rem);
+    font-weight: 300;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--white);
+}
+
 .hero_side {
     position: relative;
     flex: 36;
@@ -194,6 +209,8 @@ body {
     font-size: 5.5em;
     font-family: var(--host-grotesk);
     font-weight: var(--fw-bold);
+    position: relative;
+    left: -1rem;
 }
 
 .about_text p {
@@ -251,7 +268,7 @@ body {
     padding: 3.5rem 6vw;
     padding-bottom: 4.5rem;
     background-color: var(--forest-green);
-    background-image: url("../../public/images/background/bg.png");
+    background-image: url("../../public/images/background/bg1.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -310,7 +327,7 @@ body {
 .gallery {
     padding: 3rem 6vw;
     background-color: #333333;
-    background-image: url("../../public/images/background/bg3.png");
+    background-image: url("../../public/images/background/bg4.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -375,6 +392,7 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-content: start;
+    background-color: #999;
 }
 
 .product-detail_gallery img {
@@ -391,6 +409,11 @@ body {
 .product-detail_info {
     flex: 1;
     padding: 5rem 3rem;
+}
+
+.product-detail_sticky {
+    position: sticky;
+    top: 5vh;
 }
 
 .product-detail_info h1 {
@@ -444,18 +467,27 @@ body {
 
 .quantity {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 6.5rem;
-    padding: 0 0.75rem;
+    align-items: stretch;
     border: 1px solid #dddddd;
 }
 
 .quantity button {
+    min-width: 3.25rem;
+    padding: 0 1.25rem;
+    font-size: 1.25rem;
     background: none;
     border: none;
     cursor: pointer;
+}
+
+.quantity input {
+    width: 3.5rem;
+    font-family: inherit;
     font-size: 1rem;
+    text-align: center;
+    background: transparent;
+    border: none;
+    outline: none;
 }
 
 .add-to-cart {
@@ -486,6 +518,98 @@ body {
 }
 /* ----- konec kódu stránky kontaktu ----- */
 
+
+/* ----- kód komponentu Footer ----- */
+.footer {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 4rem 6.5rem 2rem;
+    background-color: var(--dark-green);
+    background-image: url("../../public/images/background/bg3.png");
+    background-size: cover;
+    color: var(--white);
+    font-family: var(--host-grotesk);
+}
+
+.footer_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 3rem;
+}
+
+.footer_title {
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-bold);
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer_info p {
+    line-height: 1.5;
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.025rem;
+}
+
+.footer_map {
+    display: block;
+    width: 22.5rem;
+    max-width: 100%;
+    height: 14rem;
+    margin-top: 3rem;
+    border: none;
+}
+
+.footer_cta {
+    text-align: center;
+    max-width: 100%;
+}
+
+.footer_cta p {
+    font-size: 1.375rem;
+    font-weight: var(--fw-bold);
+    margin-bottom: 0.75rem;
+}
+
+.footer_button {
+    display: block;
+    padding: 0.4rem;
+    color: var(--white);
+    text-decoration: none;
+    border: 1px solid var(--white);
+    font-size: 1.125em;
+}
+
+.footer_bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer_copy {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: var(--fw-semibold);
+    font-size: 1.125em;
+}
+
+.footer_instagram {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.75rem;
+    font-weight: var(--fw-bold);
+    color: var(--white);
+    text-decoration: none;
+}
+
+.footer_instagram img {
+    height: 2.5rem;
+    display: block;
+}
+/* ----- konec kódu komponentu Footer ----- */
+
+
 /* ----- global tagy ----- */
 .span_englebert {
     font-family: var(--englebert);
@@ -502,7 +626,7 @@ body {
     left: 1.1rem;
 }
 
-/* ----- obecný kód pro stránky (Shop, Kontakt, Dotazník, 404) ----- */
+/* ----- obecný kód pro stránky (Kontakt, Dotazník, 404) ----- */
 .page {
     min-height: 87.5vh;
     padding: 4rem 3.125rem;
@@ -519,4 +643,4 @@ body {
     color: var(--white);
 }
 
-/* ----- konec obecného kódu pro stránky (Shop, Kontakt, Dotazník, 404) ----- */
+/* ----- konec obecného kódu pro stránky (Kontakt, Dotazník, 404) ----- */

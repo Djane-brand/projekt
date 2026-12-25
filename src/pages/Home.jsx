@@ -27,6 +27,11 @@ function Home() {
         <section className="hero" id="uvod">
           <div className="hero_main">
             <img src="../../public/posts/web picture.png" alt="Kolekce Djané" />
+            <h1 className="hero_title">22.1. D
+              
+              <span className="span_englebert">R</span>
+              
+              OP!</h1>
           </div>
 
           <div className="hero_side">
@@ -34,7 +39,7 @@ function Home() {
             <div className="hero_countdown">
               {/* Zatím natvrdo, odpočet naprogramujeme později */}
               <p>24 : 12 : 54</p>
-              <Link to="/shop">Nahlédnout →</Link>
+              <Link to="/#produkty">Nahlédnout →</Link>
             </div>
           </div>
         </section>
@@ -58,7 +63,7 @@ function Home() {
             <p>
               Cras id est velit. Ut nulla massa, commodo et eros in, sollicitudin imperdiet ipsum. Nunc blandit eu eros a sollicitudin. Fusce auctor elit vel magna euismod, in vestibulum turpis tincidunt. Phasellus sodales lacus eu nisi tincidunt ultricies. Ut vestibulum, nulla a imperdiet tincidunt, est odio varius dolor, vitae auctor nunc ligula vel ex. Ut cursus erat quis libero consequat, nec pellentesque nulla fermentum.
             </p>
-            <Link to="/shop" className="about_more">Více &gt;&gt;&gt;</Link>
+            <Link to="/#produkty" className="about_more">Více &gt;&gt;&gt;</Link>
           </div>
 
           <div className="about_visual">

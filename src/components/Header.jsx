@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Header() {
   // Zatím natvrdo 0. Později ho propojíme se skutečným košíkem.
@@ -7,12 +7,11 @@ function Header() {
 
   // Text, který zákazník píše do vyhledávání
   const [searchText, setSearchText] = useState("");
-  const navigate = useNavigate();
 
   // Spustí se po stisku Enter nebo kliknutí na lupu
   function handleSearch(event) {
-    event.preventDefault(); // zabrání znovunačtení stránky
-    navigate(`/shop?hledat=${searchText}`);
+    event.preventDefault();
+    // Hledání zatím nic nedělá. Naprogramujeme ho později nad produkty na Home.
   }
 
   return (
@@ -24,7 +23,7 @@ function Header() {
         </Link>
 
         <nav className="header_nav">
-          <NavLink to="/shop">Produkty</NavLink>
+          <Link to="/#produkty">Produkty</Link>
           <Link to="/">Úvod</Link>
           <Link to="/#o-nas">O nás</Link>
           <Link to="/#galerie">Galerie</Link>
