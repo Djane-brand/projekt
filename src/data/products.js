@@ -5,9 +5,9 @@ export const products = [
     price: 750,
     description: "Volné tričko s ručně malovaným logem Djané.",
     images: [
-      "/images/products/tshirt-1.jpg",
-      "/images/products/tshirt-2.jpg",
-      "/images/products/tshirt-3.jpg",
+      "../../public/images/products/mockup1.png",
+      "../../public/images/products/mockup1.png",
+      "../../public/images/products/mockup1.png",
     ],
     sizes: [
       { size: "S", inStock: true },

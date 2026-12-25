@@ -146,7 +146,7 @@ body {
     z-index: 1;
     text-align: center;
     font-family: var(--host-grotesk);
-    font-size: clamp(3rem, 8vw, 12rem);
+    font-size: clamp(3rem, 10vw, 12rem);
     font-weight: 300;
     line-height: 1;
     white-space: nowrap;
@@ -417,34 +417,42 @@ body {
 }
 
 .product-detail_info h1 {
-    font-size: 1.75rem;
+    font-size: 2.25rem;
     text-transform: uppercase;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-bold);
 }
 
 .product-detail_price {
     margin-top: 0.5rem;
-    font-size: 1.25rem;
-    font-weight: var(--fw-semibold);
+    font-size: 1.75rem;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-bold);
 }
 
 .product-detail_label {
     margin-top: 1.5rem;
-    font-size: 0.875rem;
+    font-size: 1rem;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-regular);
 }
 
 .product-detail_sizes {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
-    max-width: 32rem;
+    max-width: 36rem;
     margin-top: 0.75rem;
 }
 
 .size {
     padding: 1rem 0;
     background: var(--white);
-    border: 1px solid #dddddd;
+    border: 1px solid var(--grey);
     cursor: pointer;
+    font-size: 1rem;
+    font-family: var(--host-grotesk);
+    font-weight: var(--fw-regular);
 }
 
 .size--active {
@@ -461,19 +469,20 @@ body {
 .product-detail_buy {
     display: flex;
     gap: 1rem;
-    margin-top: 1.5rem;
-    max-width: 32rem;
+    margin-top: 1.625rem;
+    max-width: 36rem;
 }
 
 .quantity {
     display: flex;
     align-items: stretch;
-    border: 1px solid #dddddd;
+    border: 1px solid var(--grey);
+    font-family: var(--host-grotesk);
 }
 
 .quantity button {
-    min-width: 3.25rem;
-    padding: 0 1.25rem;
+    min-width: 2.5rem;
+    padding: 0 0.5rem;
     font-size: 1.25rem;
     background: none;
     border: none;
@@ -488,11 +497,13 @@ body {
     background: transparent;
     border: none;
     outline: none;
+    margin: 0 0.6rem;
 }
 
 .add-to-cart {
     flex: 1;
-    padding: 1rem;
+    padding: 1.25rem;
+    font-family: var(--host-grotesk);
     background: var(--black);
     color: var(--white);
     border: none;
@@ -502,6 +513,7 @@ body {
 .product-detail_message {
     margin-top: 1rem;
     font-size: 0.875rem;
+    font-family: var(--host-grotesk);
 }
 /* ----- konec kódu stránky produktu ----- */
 
