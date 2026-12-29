@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { formatPrice } from "../data/products.js";
 
 function ProductCard({ id, name, price, image }) {
   return (
@@ -8,7 +9,7 @@ function ProductCard({ id, name, price, image }) {
       </div>
       <div className="product-card_info">
         <span>{name}</span>
-        <span>{price} Kč</span>
+        <span>{formatPrice(price)}</span>
       </div>
     </Link>
   );

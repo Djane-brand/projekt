@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { products } from "../data/products.js";
+import { products, formatPrice } from "../data/products.js";
 
 const MAX_QUANTITY = 99;
 
@@ -61,7 +61,7 @@ function ProductDetail() {
       <div className="product-detail_info">
         <div className="product-detail_sticky">
           <h1>{product.name}</h1>
-          <p className="product-detail_price">{product.price},00 Kč</p>
+          <p className="product-detail_price">{formatPrice(product.price)}</p>
 
           <p className="product-detail_label">Velikost</p>
           <div className="product-detail_sizes">

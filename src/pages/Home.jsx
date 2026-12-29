@@ -1,15 +1,6 @@
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
-
-// DOČASNĚ: ukázkové produkty. Později je nahradíme souborem data/products.js
-const featuredProducts = [
-  { id: 1, name: "Název produktu", price: "749,99", image: "" },
-  { id: 2, name: "Název produktu", price: "749,99", image: "" },
-  { id: 3, name: "Název produktu", price: "749,99", image: "" },
-  { id: 4, name: "Název produktu", price: "749,99", image: "" },
-  { id: 5, name: "Název produktu", price: "749,99", image: "" },
-  { id: 6, name: "Název produktu", price: "749,99", image: "" },
-];
+import { products } from "../data/products.js";
 
 // 9 fotek do galerie (zatím prázdné cesty)
 const galleryPhotos = [
@@ -80,13 +71,13 @@ function Home() {
             <span className="span_englebert">y</span>
             .</h2>
           <div className="products_grid">
-            {featuredProducts.map((product) => (
+            {products.map((product) => (
               <ProductCard
                 key={product.id}
                 id={product.id}
                 name={product.name}
                 price={product.price}
-                image={product.image}
+                image={product.images[0]}
               />
             ))}
           </div>
