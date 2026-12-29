@@ -22,7 +22,7 @@ body {
     justify-content: space-between;
     padding: 0 3.125rem;
     background-color: var(--dark-green);
-    background-image: url("../../public/images/background/bg3.png");
+    background-image: url("/images/background/bg3.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -195,7 +195,7 @@ body {
     padding: 1.5rem 6vw;
     color: var(--white);
     background-color: var(--earth-green);
-    background-image: url("../../public/images/background/bg2.png");
+    background-image: url("/images/background/bg2.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -272,7 +272,7 @@ body {
     padding: 3.5rem 6vw;
     padding-bottom: 4.5rem;
     background-color: var(--forest-green);
-    background-image: url("../../public/images/background/bg1.png");
+    background-image: url("/images/background/bg1.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -331,7 +331,7 @@ body {
 .gallery {
     padding: 3rem 6vw;
     background-color: #333333;
-    background-image: url("../../public/images/background/bg4.png");
+    background-image: url("/images/background/bg4.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -692,7 +692,7 @@ body {
     gap: 3rem;
     padding: 4rem 6.5rem 2rem;
     background-color: var(--dark-green);
-    background-image: url("../../public/images/background/bg3.png");
+    background-image: url("/images/background/bg3.png");
     background-size: cover;
     color: var(--white);
     font-family: var(--host-grotesk);

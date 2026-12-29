@@ -245,8 +245,8 @@ function Questionnaire() {
 
       {/* tmavý tvar a na něm fotka */}
       <div className="dotaznik_visual">
-        <img className="dotaznik_shape" src="../../public/images/background/Vector 4.png" alt="" />
-        <img className="dotaznik_photo" src="../../public/images/products/dotaznik-img 2.jpg" alt="Modelka v tričku Djané" />
+        <img className="dotaznik_shape" src="/images/background/Vector 4.png" alt="" />
+        <img className="dotaznik_photo" src="/images/products/dotaznik-img 2.jpg" alt="Modelka v tričku Djané" />
       </div>
     </main>
   );

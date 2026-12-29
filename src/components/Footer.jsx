@@ -36,7 +36,7 @@ function Footer() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <img src="../../public/icons/ig logo.png" alt="" />
+          <img src="/icons/ig logo.png" alt="" />
           djane.original
         </a>
       </div>

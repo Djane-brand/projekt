@@ -26,7 +26,7 @@ function Home() {
         {/* HERO */}
         <section className="hero" id="uvod">
           <div className="hero_main">
-            <img src="../../public/posts/web picture.png" alt="Kolekce Djané" />
+            <img src="/posts/web picture.png" alt="Kolekce Djané" />
             <h1 className="hero_title">22.1. D
               
               <span className="span_englebert">R</span>
@@ -35,7 +35,7 @@ function Home() {
           </div>
 
           <div className="hero_side">
-            <img src="../../public/posts/post1.png" alt="" />
+            <img src="/posts/post1.png" alt="" />
             <div className="hero_countdown">
               {/* Zatím natvrdo, odpočet naprogramujeme později */}
               <p>24 : 12 : 54</p>
@@ -67,7 +67,7 @@ function Home() {
           </div>
 
           <div className="about_visual">
-            <img src="../../public/images/background/Group 1.png" alt="" />
+            <img src="/images/background/Group 1.png" alt="" />
             <a href="#galerie">Prozkoumejte Galerii</a>
           </div>
         </section>
@@ -100,7 +100,7 @@ function Home() {
           <div className="gallery_collage">
             <img
               className="gallery_shape"
-              src="../../public/images/background/podkladGalerky.png"
+              src="/images/background/podkladGalerky.png"
               alt=""
             />
             <div className="gallery_photos">
