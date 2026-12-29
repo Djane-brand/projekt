@@ -124,11 +124,95 @@ body {
     display: block;
 }
 
-.header_cart-count {
-    display: none;
+/* ----- konec stylů komponentu Header ----- */
+
+
+/* ----- styly komponentu Košík ----- */
+.header_cart {
+    position: relative;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
-/* ----- konec stylů komponentu Header ----- */
+.header_cart-count {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.6rem;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+    color: var(--dark-green);
+    font-size: 0.75rem;
+}
+
+/* ----- vysouvací košík ----- */
+.cart_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.cart_panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(28rem, 100%);
+    box-sizing: border-box;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--host-grotesk);
+}
+
+.cart_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart_list {
+    list-style: none;
+    padding: 0;
+}
+
+.cart_item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.cart_item img {
+    width: 5rem;
+    height: 6.5rem;
+    object-fit: cover;
+}
+
+.cart_quantity {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.cart_pay {
+    display: block;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--black);
+    color: var(--white);
+}
+/* ----- konec stylů komponentu Košík ----- */
+
 
 /* ----- styly hero části na stránce Home ----- */
 .hero {

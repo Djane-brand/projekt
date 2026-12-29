@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
-function Header() {
-  // Zatím natvrdo 0. Později ho propojíme se skutečným košíkem.
-  const cartCount = 0;
+function Header({ cartCount, onCartClick }) {
 
   // Text, který zákazník píše do vyhledávání
   const [searchText, setSearchText] = useState("");
@@ -46,10 +44,10 @@ function Header() {
           </button>
         </form>
 
-        <Link to="/cart" className="header_cart" aria-label="Košík">
+        <button type="button" className="header_cart" aria-label="Košík" onClick={onCartClick}>
           <img src="/icons/ikona kosik.png" alt="" />
-          <span className="header_cart-count">{cartCount}</span>
-        </Link>
+          {cartCount > 0 && <span className="header_cart-count">{cartCount}</span>}
+        </button>
       </div>
     </header>
   );

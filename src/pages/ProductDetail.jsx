@@ -4,7 +4,7 @@ import { products, formatPrice } from "../data/products.js";
 
 const MAX_QUANTITY = 99;
 
-function ProductDetail() {
+function ProductDetail({ onAddToCart }) {
   const { id } = useParams();
   const product = products.find((p) => p.id === Number(id));
 
@@ -46,8 +46,8 @@ function ProductDetail() {
       return;
     }
     const finalQuantity = Math.max(1, Number(quantity) || 1);
-    console.log("Do košíku:", product.name, selectedSize, finalQuantity);
-    setMessage("Přidáno (košík doděláme v dalším kroku).");
+    onAddToCart(product.id, selectedSize, finalQuantity);
+    setMessage("Produkt byl přidán do košíku.");
   }
 
   return (
