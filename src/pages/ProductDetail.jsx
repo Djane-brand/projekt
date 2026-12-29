@@ -35,7 +35,7 @@ function ProductDetail() {
     return (
       <main className="page">
         <h1>Produkt nenalezen</h1>
-        <Link to="/shop">Zpět do obchodu</Link>
+        <Link to="/#produkty">Zpět na produkty</Link>
       </main>
     );
   }

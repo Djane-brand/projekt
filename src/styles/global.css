@@ -782,6 +782,11 @@ body {
     font-weight: var(--fw-regular);
 }
 
+.font-alt {
+    font-family: var(--engagement);
+    font-weight: var(--fw-regular);
+}
+
 .span_relLeft_1 {
     position: relative;
     left: 0.8rem;
@@ -796,7 +801,7 @@ body {
 .page {
     min-height: 87.5vh;
     padding: 4rem 3.125rem;
-    background-color: var(--green-dark);
+    background-color: var(--dark-green);
     color: var(--white);
 }
 
