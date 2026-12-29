@@ -11,41 +11,46 @@ function CartPanel({ cart, onClose, onChangeQuantity, onRemove }) {
 
   return (
     <div className="cart_overlay" onClick={onClose}>
-      {/* stopPropagation: klik uvnitř panelu ho nezavře */}
       <aside className="cart_panel" onClick={(e) => e.stopPropagation()}>
-        <div className="cart_head">
-          <h2>Košík</h2>
-          <button type="button" aria-label="Zavřít" onClick={onClose}>×</button>
-        </div>
-
-        {items.length === 0 && <p>Košík je prázdný.</p>}
+        <button type="button" className="cart_close" aria-label="Zavřít" onClick={onClose}>×</button>
+        <h2 className="cart_title">Košík</h2>
 
         <ul className="cart_list">
+          {items.length === 0 && <li>Košík je prázdný.</li>}
+
           {items.map(({ id, size, quantity, product }) => (
             <li className="cart_item" key={`${id}-${size}`}>
-              <img src={product.images[0]} alt={product.name} />
-              <div>
-                <p>{product.name}</p>
-                <p>Velikost: {size}</p>
-                <div className="cart_quantity">
-                  <button type="button" aria-label="Méně" disabled={quantity <= 1}
-                    onClick={() => onChangeQuantity(id, size, quantity - 1)}>−</button>
-                  <span>{quantity}</span>
-                  <button type="button" aria-label="Více" disabled={quantity >= 99}
-                    onClick={() => onChangeQuantity(id, size, quantity + 1)}>+</button>
-                </div>
-                <button type="button" onClick={() => onRemove(id, size)}>Odebrat</button>
+              <img className="cart_image" src={product.images[0]} alt={product.name} />
+
+              <div className="cart_info">
+                <p className="cart_name">{product.name}</p>
+                <p>{size}</p>
+                <p>{formatPrice(product.price)}</p>
               </div>
-              <p>{formatPrice(product.price * quantity)}</p>
+
+              <div className="cart_quantity">
+                <button type="button" aria-label={quantity === 1 ? "Odebrat" : "Méně"}
+                  onClick={() =>
+                    quantity === 1 ? onRemove(id, size) : onChangeQuantity(id, size, quantity - 1)
+                  }>−</button>
+                <span>{quantity}</span>
+                <button type="button" aria-label="Více" disabled={quantity >= 99}
+                  onClick={() => onChangeQuantity(id, size, quantity + 1)}>+</button>
+              </div>
             </li>
           ))}
         </ul>
 
         {items.length > 0 && (
-          <div className="cart_footer">
-            <p>Součet: {formatPrice(total)}</p>
-            <Link to="/checkout" className="cart_pay" onClick={onClose}>ZAPLATIT</Link>
-          </div>
+          <>
+            <div className="cart_total">
+              <span>součet</span>
+              <span className="cart_sum">{formatPrice(total)}</span>
+            </div>
+            <div className="cart_footer">
+              <Link to="/checkout" className="cart_pay" onClick={onClose}>ZAPLATIT</Link>
+            </div>
+          </>
         )}
       </aside>
     </div>
