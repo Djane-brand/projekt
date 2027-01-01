@@ -35,8 +35,8 @@ function Header({ cartCount, onCartClick }) {
 
         <nav className="header_nav">
           <Link to="/#produkty">Produkty</Link>
-          <Link to="/">Úvod</Link>
-          <Link to="/#o-nas">O nás</Link>
+          <Link to="/#uvod">Úvod</Link>
+          <Link to="/o-nas">O nás</Link>
           <Link to="/#galerie">Galerie</Link>
           <Link to="/kontakt">Kontakt</Link>
           <Link to="/dotaznik">Dotazník</Link>

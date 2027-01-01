@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import ScrollToHash from "./components/ScrollToHash.jsx";
 import CartPanel from "./components/CartPanel.jsx";
@@ -8,12 +8,13 @@ import ProductDetail from "./pages/ProductDetail.jsx";
 import Contact from "./pages/Contact.jsx";
 import Questionnaire from "./pages/Questionnaire.jsx";
 import OrderSuccess from "./pages/OrderSuccess.jsx";
+import Team from "./pages/Team.jsx";
+import Person from "./pages/Person.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Footer from "./components/Footer.jsx";
 
 const CART_KEY = "djaneKosik";
 
-// Načte uložený košík, jinak vrátí prázdný
 function readCart() {
   try {
     const data = JSON.parse(localStorage.getItem(CART_KEY));
@@ -26,13 +27,15 @@ function readCart() {
 function App() {
   const [cart, setCart] = useState(readCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const location = useLocation();
 
-  // Po každé změně košík uloží
+  // Adresy /o-nas/něco jsou microsites
+  const isMicrosite = location.pathname.startsWith("/o-nas/");
+
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }, [cart]);
 
-  // Je to stejný produkt ve stejné velikosti?
   function isSame(item, id, size) {
     return item.id === id && item.size === size;
   }
@@ -64,7 +67,6 @@ function App() {
     setCart((current) => current.filter((item) => !isSame(item, id, size)));
   }
 
-  // Po "zaplacení" vyprázdní a zavře košík
   function handlePaid() {
     setCart([]);
     setIsCartOpen(false);
@@ -75,16 +77,18 @@ function App() {
   return (
     <>
       <ScrollToHash />
-      <Header cartCount={cartCount} onCartClick={() => setIsCartOpen(true)} />
+      {!isMicrosite && <Header cartCount={cartCount} onCartClick={() => setIsCartOpen(true)} />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/produkt/:id" element={<ProductDetail onAddToCart={addToCart} />} />
+        <Route path="/o-nas" element={<Team />} />
+        <Route path="/o-nas/:slug" element={<Person />} />
         <Route path="/kontakt" element={<Contact />} />
         <Route path="/dotaznik" element={<Questionnaire />} />
         <Route path="/objednavka" element={<OrderSuccess />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <Footer />
+      {!isMicrosite && <Footer />}
 
       {isCartOpen && (
         <CartPanel

@@ -566,6 +566,7 @@ body {
 }
 /* ----- konec stylů části galerie na stránce Home ----- */
 
+
 /* ----- kód stránky produktu ----- */
 .product-detail {
     display: flex;
@@ -855,24 +856,50 @@ body {
 
 
 /* ----- kód stránky kontaktu ----- */
-.contact {
-    display: flex;
-    gap: 2rem;
+.contacts {
+    position: relative;
+    aspect-ratio: 1440 / 890;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--host-grotesk);
 }
 
-.contact_person {
-    flex: 1;
-    padding: 2rem;
-    border: 1px solid var(--white);
+.contacts_text {
+    position: absolute;
+    left: 7.5vw;
+    top: 4vw;
+}
+
+.contacts_text h1 {
+    margin-bottom: 2rem;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.contacts_text p {
+    line-height: 2;
+    font-size: clamp(0.9rem, 1.4vw, 1.25rem);
+}
+
+.contacts_mail {
+    position: absolute;
+    left: 54%;
+    top: 15%;
+    width: 36%;
+}
+
+.contacts_phone {
+    position: absolute;
+    left: 18.5%;
+    top: 45.5%;
+    width: 30%;
 }
 /* ----- konec kódu stránky kontaktu ----- */
 
-
 /* ----- kód stránky OrderSuccess ----- */
 .success {
-    min-height: 87.5vh;
+    position: relative;
+    aspect-ratio: 1440 / 890;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
@@ -881,11 +908,188 @@ body {
     font-family: var(--host-grotesk);
 }
 
-.success a {
+.success_paper {
+    position: absolute;
+    left: 7.5%;
+    top: 16%;
+    width: 86%;
+}
+
+.success_content {
+    position: relative;
+}
+
+.success_content h1 {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background-color: var(--earth-green);
+    color: var(--white);
+    font-size: clamp(1.1rem, 2.2vw, 2rem);
+    font-weight: var(--fw-regular);
+    text-transform: uppercase;
+}
+
+.success_thanks {
+    margin: 0.5rem 0;
+    font-size: clamp(1.1rem, 2.2vw, 2rem);
+}
+
+.success_check {
+    position: absolute;
+    top: 0;
+    right: -5rem;
+    width: 7vw;
+}
+
+.success_content a {
+    display: block;
     margin-top: 2rem;
     color: var(--black);
 }
 /* ----- konec kódu stránky OrderSuccess ----- */
+
+/* ----- kód stránky O nás ----- */
+.team {
+    position: relative;
+    padding: 3.5rem 7.7vw 6rem;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--darker-grotesque);
+}
+
+.team_paper {
+    position: absolute;
+    top: 3.5rem;
+    right: 0;
+    width: 76%;
+}
+
+.team_title {
+    position: relative;
+    font-family: var(--host-grotesk);
+    font-size: 4rem;
+}
+
+.team_subtitle {
+    position: relative;
+    color: var(--forest-green);
+    font-size: 2.5rem;
+}
+
+.team_grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7.6vw;
+    margin-top: 2rem;
+}
+
+.team_card {
+    text-align: center;
+    text-decoration: none;
+    color: var(--forest-green);
+}
+
+.team_card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 203 / 281;
+    object-fit: cover;
+    background-color: var(--grey);
+}
+
+.team_card h2 {
+    margin-top: 0.75rem;
+    font-size: 2.5rem;
+    font-weight: var(--fw-regular);
+}
+/* ----- konec kódu stránky O nás ----- */
+
+/* ----- kód microsite ----- */
+.micro_header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 12.5vh;
+    padding: 0 3.125rem;
+    background-color: var(--dark-green);
+    background-image: url("/images/background/bg3.png");
+    background-size: cover;
+    color: var(--white);
+    font-family: var(--host-grotesk);
+}
+
+.micro_logo img {
+    display: block;
+    height: 6vh;
+}
+
+.micro_title {
+    font-size: 2rem;
+    text-transform: uppercase;
+}
+
+.micro_back {
+    justify-self: end;
+    width: 7rem;
+    padding: 0.3rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--white);
+    border: 1px solid var(--white);
+}
+
+.person {
+    min-height: 87.5vh;
+    padding: 5rem 9.6vw;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--host-grotesk);
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+.person_photo {
+    float: right;
+    width: 30vw;
+    aspect-ratio: 265 / 357;
+    object-fit: cover;
+    margin: 0 0 2rem 3rem;
+    background-color: var(--grey);
+}
+
+.person h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+}
+
+.person p {
+    margin-bottom: 1.25rem;
+}
+
+.person .person_role {
+    color: var(--forest-green);
+    font-family: var(--darker-grotesque);
+    font-size: 2.5rem;
+}
+
+.person ul {
+    margin-bottom: 1.5rem;
+    padding-left: 2rem;
+}
+
+.person_home {
+    display: block;
+    clear: both;
+    width: 21.5rem;
+    max-width: 100%;
+    padding: 0.6rem;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--dark-green);
+    color: var(--white);
+}
+/* ----- konec kódu microsite ----- */
 
 
 /* ----- kód komponentu Footer ----- */
