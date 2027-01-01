@@ -1,15 +1,28 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 function Header({ cartCount, onCartClick }) {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   // Text, který zákazník píše do vyhledávání
   const [searchText, setSearchText] = useState("");
 
+  // Políčko se srovná s adresou (např. po zrušení hledání se vymaže)
+  useEffect(() => {
+    setSearchText(searchParams.get("hledat") || "");
+  }, [searchParams]);
+
   // Spustí se po stisku Enter nebo kliknutí na lupu
   function handleSearch(event) {
     event.preventDefault();
-    // Hledání zatím nic nedělá. Naprogramujeme ho později nad produkty na Home.
+    const text = searchText.trim();
+
+    if (text) {
+      navigate(`/?hledat=${encodeURIComponent(text)}#produkty`);
+    } else {
+      navigate("/#produkty");
+    }
   }
 
   return (

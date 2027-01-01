@@ -124,6 +124,16 @@ body {
     display: block;
 }
 
+.products_search {
+    margin-bottom: 2rem;
+    color: var(--white);
+    font-family: var(--host-grotesk);
+}
+
+.products_search a {
+    margin-left: 1rem;
+    color: var(--white);
+}
 /* ----- konec stylů komponentu Header ----- */
 
 

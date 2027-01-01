@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
 import { products } from "../data/products.js";
 
@@ -9,19 +9,28 @@ const galleryPhotos = [
   "/images/gallery/7.jpg", "/images/gallery/8.jpg", "/images/gallery/9.jpg",
 ];
 
+// Malá písmena bez háčků a čárek, aby "tricko" našlo i "Tričko"
+function simplify(text) {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 function Home() {
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get("hledat") || "";
+
+  const foundProducts = products.filter((product) =>
+    simplify(product.name).includes(simplify(search))
+  );
+
   return (
     <div>
-
       <main>
         {/* HERO */}
         <section className="hero" id="uvod">
           <div className="hero_main">
             <img src="/posts/web picture.png" alt="Kolekce Djané" />
             <h1 className="hero_title">22.1. D
-              
               <span className="span_englebert">R</span>
-              
               OP!</h1>
           </div>
 
@@ -41,15 +50,15 @@ function Home() {
             <h2>To
               <span className="span_englebert">h</span>
               le<br />
-              
+
               <span className="span_relLeft_2"><span className="span_englebert">j</span>
               e</span><br />
-              
+
               <span className="span_relLeft_1">Djan
               <span className="span_englebert">é</span>
               .</span></h2>
             <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse laoreet vitae augue sed lobortis. Nam metus sapien, placerat vel congue non, lobortis ac augue. In vel interdum tellus. Nulla enim nunc, pharetra at odio vel, finibus ultricies sapien. Sed pellentesque nisi nulla, non ultrices odio sollicitudin quis. Maecenas et nulla non sapien varius scelerisque. 
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse laoreet vitae augue sed lobortis. Nam metus sapien, placerat vel congue non, lobortis ac augue. In vel interdum tellus. Nulla enim nunc, pharetra at odio vel, finibus ultricies sapien. Sed pellentesque nisi nulla, non ultrices odio sollicitudin quis. Maecenas et nulla non sapien varius scelerisque.
             </p>
             <p>
               Cras id est velit. Ut nulla massa, commodo et eros in, sollicitudin imperdiet ipsum. Nunc blandit eu eros a sollicitudin. Fusce auctor elit vel magna euismod, in vestibulum turpis tincidunt. Phasellus sodales lacus eu nisi tincidunt ultricies. Ut vestibulum, nulla a imperdiet tincidunt, est odio varius dolor, vitae auctor nunc ligula vel ex. Ut cursus erat quis libero consequat, nec pellentesque nulla fermentum.
@@ -70,8 +79,16 @@ function Home() {
             ukt
             <span className="span_englebert">y</span>
             .</h2>
+
+          {search && (
+            <p className="products_search">
+              Výsledky pro „{search}“: {foundProducts.length}{" "}
+              <Link to="/#produkty">Zrušit hledání</Link>
+            </p>
+          )}
+
           <div className="products_grid">
-            {products.map((product) => (
+            {foundProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 id={product.id}
@@ -87,7 +104,7 @@ function Home() {
         <section className="gallery" id="galerie">
           <h2><span className="span_englebert">G</span>
             alerie.
-            </h2>
+          </h2>
           <div className="gallery_collage">
             <img
               className="gallery_shape"
