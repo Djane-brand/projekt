@@ -27,5 +27,5 @@ export const products = [
 
 // Z čísla 750 udělá text "750,00 Kč"
 export function formatPrice(price) {
-  return price.toLocaleString("cs-CZ", { minimumFractionDigits: 2 }) + " Kč";
+  return price.toLocaleString("cs-CZ", { minimumFractionDigits: 2, useGrouping: false }) + " Kč";
 }

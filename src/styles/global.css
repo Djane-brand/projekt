@@ -269,6 +269,11 @@ body {
 }
 
 .cart_pay {
+    width: 100%;
+    border: none;
+    font-family: var(--host-grotesk);
+    font-size: 1rem;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -277,6 +282,23 @@ body {
     color: var(--white);
     text-decoration: none;
     font-weight: var(--fw-medium);
+}
+
+.cart_list--locked {
+    pointer-events: none;
+}
+
+.cart_spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }
 /* ----- konec stylů komponentu Košík ----- */
 
@@ -834,6 +856,26 @@ body {
     border: 1px solid var(--white);
 }
 /* ----- konec kódu stránky kontaktu ----- */
+
+
+/* ----- kód stránky OrderSuccess ----- */
+.success {
+    min-height: 87.5vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: var(--host-grotesk);
+}
+
+.success a {
+    margin-top: 2rem;
+    color: var(--black);
+}
+/* ----- konec kódu stránky OrderSuccess ----- */
 
 
 /* ----- kód komponentu Footer ----- */

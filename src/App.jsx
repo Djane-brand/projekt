@@ -7,7 +7,7 @@ import Home from "./pages/Home.jsx";
 import ProductDetail from "./pages/ProductDetail.jsx";
 import Contact from "./pages/Contact.jsx";
 import Questionnaire from "./pages/Questionnaire.jsx";
-import Checkout from "./pages/Checkout.jsx";
+import OrderSuccess from "./pages/OrderSuccess.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -27,6 +27,7 @@ function App() {
   const [cart, setCart] = useState(readCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
+  // Po každé změně košík uloží
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }, [cart]);
@@ -63,6 +64,12 @@ function App() {
     setCart((current) => current.filter((item) => !isSame(item, id, size)));
   }
 
+  // Po "zaplacení" vyprázdní a zavře košík
+  function handlePaid() {
+    setCart([]);
+    setIsCartOpen(false);
+  }
+
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
@@ -74,7 +81,7 @@ function App() {
         <Route path="/produkt/:id" element={<ProductDetail onAddToCart={addToCart} />} />
         <Route path="/kontakt" element={<Contact />} />
         <Route path="/dotaznik" element={<Questionnaire />} />
-        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/objednavka" element={<OrderSuccess />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
@@ -85,6 +92,7 @@ function App() {
           onClose={() => setIsCartOpen(false)}
           onChangeQuantity={changeQuantity}
           onRemove={removeItem}
+          onPaid={handlePaid}
         />
       )}
     </>

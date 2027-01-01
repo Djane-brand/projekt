@@ -1,7 +1,24 @@
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { products, formatPrice } from "../data/products.js";
 
-function CartPanel({ cart, onClose, onChangeQuantity, onRemove }) {
+function CartPanel({ cart, onClose, onChangeQuantity, onRemove, onPaid }) {
+  const [isPaying, setIsPaying] = useState(false);
+  const navigate = useNavigate();
+
+  // Po kliknutí na ZAPLATIT počkáme 3 s a přejdeme na potvrzení
+  useEffect(() => {
+    if (!isPaying) return;
+
+    const timer = setTimeout(() => {
+      onPaid();
+      navigate("/objednavka");
+    }, 3000);
+
+    // Když se košík zavře dřív, platba se zruší
+    return () => clearTimeout(timer);
+  }, [isPaying]);
+
   // Ke každé položce dohledáme údaje o produktu
   const items = cart
     .map((item) => ({ ...item, product: products.find((p) => p.id === item.id) }))
@@ -11,11 +28,12 @@ function CartPanel({ cart, onClose, onChangeQuantity, onRemove }) {
 
   return (
     <div className="cart_overlay" onClick={onClose}>
+      {/* stopPropagation: klik uvnitř panelu ho nezavře */}
       <aside className="cart_panel" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="cart_close" aria-label="Zavřít" onClick={onClose}>×</button>
         <h2 className="cart_title">Košík</h2>
 
-        <ul className="cart_list">
+        <ul className={isPaying ? "cart_list cart_list--locked" : "cart_list"}>
           {items.length === 0 && <li>Košík je prázdný.</li>}
 
           {items.map(({ id, size, quantity, product }) => (
@@ -25,7 +43,8 @@ function CartPanel({ cart, onClose, onChangeQuantity, onRemove }) {
               <div className="cart_info">
                 <p className="cart_name">{product.name}</p>
                 <p>{size}</p>
-                <p>{formatPrice(product.price)}</p>
+                {/* cena za všechny kusy této položky */}
+                <p>{formatPrice(product.price * quantity)}</p>
               </div>
 
               <div className="cart_quantity">
@@ -48,7 +67,10 @@ function CartPanel({ cart, onClose, onChangeQuantity, onRemove }) {
               <span className="cart_sum">{formatPrice(total)}</span>
             </div>
             <div className="cart_footer">
-              <Link to="/checkout" className="cart_pay" onClick={onClose}>ZAPLATIT</Link>
+              <button type="button" className="cart_pay" disabled={isPaying}
+                onClick={() => setIsPaying(true)}>
+                {isPaying ? <span className="cart_spinner" aria-label="Platba probíhá"></span> : "ZAPLATIT"}
+              </button>
             </div>
           </>
         )}
