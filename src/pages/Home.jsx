@@ -26,7 +26,7 @@ function Home() {
     <div>
       <main>
         {/* HERO */}
-        <section className="hero" id="uvod">
+        <section className="hero">
           <div className="hero_main">
             <img src="/posts/web picture.png" alt="Kolekce Djané" />
             <h1 className="hero_title">22.1. D
@@ -45,7 +45,7 @@ function Home() {
         </section>
 
         {/* O NÁS */}
-        <section className="about" id="o-nas">
+        <section className="about" id="uvod">
           <div className="about_text">
             <h2>To
               <span className="span_englebert">h</span>
