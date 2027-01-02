@@ -100,7 +100,7 @@ body {
     font-weight: var(--fw-regular);
 }
 
-.header_nav a.active {
+.header_nav a.active, .header_nav a:hover {
     background-color: var(--active-btn-green);
 }
 
@@ -167,6 +167,7 @@ body {
     inset: 0;
     z-index: 100;
     background-color: rgba(0, 0, 0, 0.5);
+    animation: cart-fade 0.3s ease;
 }
 
 .cart_panel {
@@ -181,6 +182,7 @@ body {
     background-color: var(--white);
     color: var(--black);
     font-family: var(--host-grotesk);
+    animation: cart-slide 0.3s ease;
 }
 
 .cart_close {
@@ -309,6 +311,18 @@ body {
 
 @keyframes spin {
     to { transform: rotate(360deg); }
+}
+
+@keyframes cart-fade {
+    from { opacity: 0; }
+}
+
+@keyframes cart-slide {
+    from { transform: translateX(100%); }
+}
+
+.cart_pay:hover {
+    opacity: 0.85;
 }
 /* ----- konec stylů komponentu Košík ----- */
 
@@ -487,6 +501,7 @@ body {
     flex: 9;
     min-height: 0;
     background-color: var(--grey);   /* šedá, dokud nejsou fotky */
+    overflow: hidden;
 }
 
 .product-card_image img {
@@ -494,6 +509,14 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.product-card_image img {
+    transition: transform 0.3s;
+}
+
+.product-card:hover img {
+    transform: scale(1.03);
 }
 
 .product-card_info {
@@ -1012,6 +1035,10 @@ body {
 
 .team_card p {
     font-size: 1.3rem;
+}
+
+.team_card:hover img {
+    opacity: 0.85;
 }
 /* ----- konec kódu stránky O nás ----- */
 

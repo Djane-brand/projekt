@@ -1,9 +1,17 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 
 function Header({ cartCount, onCartClick }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+
+  // Podle adresy poznáme, kde právě jsme
+  const { pathname, hash } = useLocation();
+  const isHome = pathname === "/";
+
+  function activeClass(isActive) {
+    return isActive ? "active" : "";
+  }
 
   // Text, který zákazník píše do vyhledávání
   const [searchText, setSearchText] = useState("");
@@ -34,12 +42,12 @@ function Header({ cartCount, onCartClick }) {
         </Link>
 
         <nav className="header_nav">
-          <Link to="/#produkty">Produkty</Link>
-          <Link to="/#uvod">Úvod</Link>
-          <Link to="/o-nas">O nás</Link>
-          <Link to="/#galerie">Galerie</Link>
-          <Link to="/kontakt">Kontakt</Link>
-          <Link to="/dotaznik">Dotazník</Link>
+          <Link to="/#produkty" className={activeClass((isHome && hash === "#produkty") || pathname.startsWith("/produkt/"))}>Produkty</Link>
+          <Link to="/#uvod" className={activeClass(isHome && (hash === "" || hash === "#uvod"))}>Úvod</Link>
+          <Link to="/o-nas" className={activeClass(pathname === "/o-nas")}>O nás</Link>
+          <Link to="/#galerie" className={activeClass(isHome && hash === "#galerie")}>Galerie</Link>
+          <Link to="/kontakt" className={activeClass(pathname === "/kontakt")}>Kontakt</Link>
+          <Link to="/dotaznik" className={activeClass(pathname === "/dotaznik")}>Dotazník</Link>
         </nav>
       </div>
 
