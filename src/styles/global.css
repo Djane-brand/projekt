@@ -882,16 +882,16 @@ body {
 
 .contacts_mail {
     position: absolute;
-    left: 54%;
-    top: 15%;
-    width: 36%;
+    left: 46%;
+    top: 0.4%;
+    width: 52.8%;
 }
 
 .contacts_phone {
     position: absolute;
-    left: 18.5%;
-    top: 45.5%;
-    width: 30%;
+    left: 8.5%;
+    top: 33.6%;
+    width: 50.5%;
 }
 /* ----- konec kódu stránky kontaktu ----- */
 
@@ -910,13 +910,14 @@ body {
 
 .success_paper {
     position: absolute;
-    left: 7.5%;
-    top: 16%;
-    width: 86%;
+    left: 4.7%;
+    top: -17.4%;
+    width: 94.2%;
 }
 
 .success_content {
     position: relative;
+    padding-top: 8rem;
 }
 
 .success_content h1 {
@@ -924,21 +925,25 @@ body {
     padding: 0.4rem 1rem;
     background-color: var(--earth-green);
     color: var(--white);
-    font-size: clamp(1.1rem, 2.2vw, 2rem);
+    font-size: clamp(1.1rem, 2.8vw, 2.5rem);
     font-weight: var(--fw-regular);
     text-transform: uppercase;
 }
 
-.success_thanks {
+.success_content .success_thanks {
     margin: 0.5rem 0;
-    font-size: clamp(1.1rem, 2.2vw, 2rem);
+    font-size: clamp(1.1rem, 2.8vw, 2.5rem);
+}
+
+.success_content p {
+    font-size: clamp(0.9rem, 1.4vw, 1.25rem);
 }
 
 .success_check {
     position: absolute;
     top: 0;
-    right: -5rem;
-    width: 7vw;
+    right: -8.75rem;
+    width: 10.5vw;
 }
 
 .success_content a {
@@ -959,9 +964,9 @@ body {
 
 .team_paper {
     position: absolute;
-    top: 3.5rem;
+    top: -7.9vw;
     right: 0;
-    width: 76%;
+    width: 80.3%;
 }
 
 .team_title {
@@ -973,7 +978,8 @@ body {
 .team_subtitle {
     position: relative;
     color: var(--forest-green);
-    font-size: 2.5rem;
+    font-size: 3rem;
+    line-height: 1;
 }
 
 .team_grid {
@@ -981,7 +987,7 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 7.6vw;
-    margin-top: 2rem;
+    margin-top: 4rem;
 }
 
 .team_card {
@@ -1000,8 +1006,12 @@ body {
 
 .team_card h2 {
     margin-top: 0.75rem;
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: var(--fw-regular);
+}
+
+.team_card p {
+    font-size: 1.3rem;
 }
 /* ----- konec kódu stránky O nás ----- */
 
@@ -1045,13 +1055,13 @@ body {
     background-color: var(--white);
     color: var(--black);
     font-family: var(--host-grotesk);
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     line-height: 1.4;
 }
 
 .person_photo {
     float: right;
-    width: 30vw;
+    width: 23.6vw;
     aspect-ratio: 265 / 357;
     object-fit: cover;
     margin: 0 0 2rem 3rem;
