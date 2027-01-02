@@ -911,7 +911,7 @@ body {
 .success_paper {
     position: absolute;
     left: 4.7%;
-    top: -17.4%;
+    top: -13.4%;
     width: 94.2%;
 }
 
@@ -942,7 +942,7 @@ body {
 .success_check {
     position: absolute;
     top: 0;
-    right: -8.75rem;
+    right: -8.75vw;
     width: 10.5vw;
 }
 

@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
 import { products } from "../data/products.js";
+import Countdown from "../components/Countdown.jsx";
 
 // 9 fotek do galerie (zatím prázdné cesty)
 const galleryPhotos = [
@@ -37,8 +38,7 @@ function Home() {
           <div className="hero_side">
             <img src="/posts/post1.png" alt="" />
             <div className="hero_countdown">
-              {/* Zatím natvrdo, odpočet naprogramujeme později */}
-              <p>24 : 12 : 54</p>
+              <Countdown />
               <Link to="/#produkty">Nahlédnout →</Link>
             </div>
           </div>
