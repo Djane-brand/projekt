@@ -672,9 +672,20 @@ body {
 }
 
 .size:disabled {
-    color: #bbbbbb;
-    text-decoration: line-through;
+    position: relative;
+    color: #5e5e5e;
+    border-color: #d9d9d9;
     cursor: not-allowed;
+}
+
+/* dvě úhlopříčky přes celé tlačítko */
+.size:disabled::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top right, transparent calc(50% - 1px), #b3b3b3 50%, transparent calc(50% + 1px)),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), #b3b3b3 50%, transparent calc(50% + 1px));
 }
 
 .product-detail_buy {
@@ -921,7 +932,8 @@ body {
 /* ----- kód stránky OrderSuccess ----- */
 .success {
     position: relative;
-    aspect-ratio: 1440 / 890;
+    height: 87.5vh; /* spolu s headerem 100vh */
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -933,14 +945,28 @@ body {
 
 .success_paper {
     position: absolute;
-    left: 4.7%;
-    top: -13.4%;
-    width: 94.2%;
+    left: 50%;
+    top: 50%;
+    width: min(94vw, 150vh);
+    transform: translate(-49%, -55.4%);
 }
 
 .success_content {
     position: relative;
-    padding-top: 8rem;
+}
+
+.success_paper,
+.success_content {
+    animation: success-in 0.3s ease;
+    transition: opacity 0.3s ease;
+}
+
+.success--leaving > * {
+    opacity: 0;
+}
+
+@keyframes success-in {
+    from { opacity: 0; }
 }
 
 .success_content h1 {
